@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduAttend - Absensi Siswa</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e0e3e5",
+                        "secondary": "#5c5f61",
+                        "on-primary-fixed-variant": "#144780",
+                        "primary": "#003466",
+                        "surface": "#f8f9ff",
+                        "on-surface": "#0b1c30",
+                        "secondary-container": "#e0e3e5",
+                        "on-surface-variant": "#424750",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "outline": "#737781",
+                        "surface-container": "#e5eeff",
+                        "on-primary-container": "#93bcfc",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#005321",
+                        "primary-fixed-dim": "#a6c8ff",
+                        "surface-dim": "#cbdbf5",
+                        "inverse-primary": "#a6c8ff",
+                        "tertiary-fixed-dim": "#4ae176",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "surface-tint": "#335f99",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-fixed": "#001c3b",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-container": "#3ad56b",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#d5e3ff",
+                        "outline-variant": "#c3c6d1",
+                        "surface-variant": "#d3e4fe",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#213145",
+                        "on-background": "#0b1c30",
+                        "primary-container": "#1a4b84",
+                        "on-secondary-fixed-variant": "#444749",
+                        "on-tertiary-fixed": "#002109",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#6bff8f",
+                        "tertiary-container": "#005724",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#626567",
+                        "tertiary": "#003d17"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "margin-desktop": "40px",
+                        "unit": "8px",
+                        "container-max": "1280px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-sm": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "body-sm": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .text-headline-md { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; }
+            .font-headline-md { font-weight: 600; }
+            
+            .text-headline-sm { font-size: 20px; line-height: 28px; }
+            .font-headline-sm { font-weight: 600; }
+            
+            .text-label-md { font-size: 14px; line-height: 20px; }
+            .font-label-md { font-weight: 600; }
+            
+            .text-body-md { font-size: 16px; line-height: 24px; }
+            .font-body-md { font-weight: 400; }
+
+            .text-body-sm { font-size: 14px; line-height: 20px; }
+            .font-body-sm { font-weight: 400; }
+
+            .text-headline-lg { font-size: 32px; line-height: 40px; letter-spacing: -0.02em; }
+            .font-headline-lg { font-weight: 700; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex bg-surface dark:bg-surface-container border-r border-outline-variant fixed left-0 top-0 h-full w-[240px] flex-col py-gutter px-4 z-50">
+<div class="mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 border-2 border-primary">
+<img alt="School Logo" class="w-full h-full object-cover" data-alt="A clean, modern, flat vector illustration of a stylized school building or graduation cap serving as a logo for an educational platform. The logo uses a monochromatic academic blue color scheme on a stark white background to convey professionalism and institutional trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCK_TRfbREfI95oCh0cnxCD9HLXBv0QjA3nbfWNF9pCYmDagkAI5r7i-6qMMu2PAZM1jZD7RiuSIF5jH19Lzl1sd63JPeAdI21uE3cVhRYvTwOXwIgzxJTVqt6jitc6ZlQNvN0iGWhOgQ3xcjJeT7UmvJ9_X8kzbXE-wXGzeSQiMdO_gQbHSzCkVrnEfg7kq6s0buVTjB7PNKBDhqoZZpdKAzjcXnDVhd0x7svuTe6Db7ZmSZuflvHbPA"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary text-center">EduAttend</h1>
+<p class="text-label-md font-label-md text-on-surface-variant text-center">Admin Portal</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-2 px-4 rounded-lg text-label-md font-label-md mb-8 hover:bg-primary-container transition-colors shadow-sm"><div class="flex items-center justify-center gap-2"><span class="material-symbols-outlined">photo_camera</span><span>Buka Kamera Absensi</span></div></button>
+<ul class="flex-1 space-y-2">
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-primary dark:text-inverse-primary font-bold border-r-4 border-primary bg-primary/5 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">qr_code_scanner</span>
+                    Attendance
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">groups</span>
+                    Students
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                    Reports
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg text-on-surface-variant dark:text-outline-variant hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors duration-200 ease-in-out text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] w-full h-full">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-container-high border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop py-4 z-40 sticky top-0">
+<div class="flex items-center gap-4">
+<h2 class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary hidden md:block">EduAttend High</h2>
+<!-- Mobile Menu Toggle (Visible only on mobile) -->
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<div class="flex-1 max-w-md mx-8 hidden md:block">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Cari Siswa..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Term 1</a>
+<a class="text-label-md font-label-md text-primary dark:text-inverse-primary border-b-2 border-primary pb-1 transition-colors" href="#">Daily View</a>
+</nav>
+<div class="flex items-center gap-2"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 bg-tertiary-container/10 rounded-full border border-tertiary-container/20 mr-2"><span class="material-symbols-outlined text-tertiary-container text-[18px]">sync</span><span class="text-label-sm font-label-sm text-tertiary-container">Sheets Terhubung</span></div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors scale-95 active:scale-90 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-9 h-9 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a school administrator in a modern office setting. The individual is wearing smart business casual attire, slightly smiling, well-lit with soft natural light coming from a window. The background is slightly blurred emphasizing the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7a0RSqjlpvB4G4Zsjp9uMjYsMBJnlA35OAjb_yUlSOobP0ppwAe5n0uH51dqKwOSmMFKJQ6-SQMGcXVte3a8flBkSyjp1sDkdv1V232jzcAuiQrJBkjjLkIUAAtPviqw5v0LVF_8VUPrIYAybfSggbUybuPHZM3qwhAnG_JjivUxL2_xGDzMw4ZBYgm3Vr27zsdGpVk0ebdyZDAMSB1SnQQB-z9PMcT7FYQO_QFFgU03e-aiP2b3L2g"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto bg-background p-margin-mobile md:p-gutter">
+<div class="max-w-container-max mx-auto">
+<header class="mb-8">
+<h1 class="text-headline-lg font-headline-lg text-on-surface mb-2">Absensi Harian</h1>
+<p class="text-body-md font-body-md text-on-surface-variant">Kamis, 24 Agustus 2023 • Kelas 10-A</p>
+</header>
+<!-- Statistics Cards -->
+<div class="mb-8 bg-surface-container-lowest rounded-xl border border-primary/20 overflow-hidden shadow-sm relative"><div class="p-4 border-b border-outline-variant flex justify-between items-center bg-primary/5"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary">qr_code_scanner</span><h3 class="text-label-md font-headline-sm text-primary">Scanner Kehadiran Real-time</h3></div><div class="flex gap-2"><span class="flex h-2 w-2 rounded-full bg-error animate-pulse"></span><span class="text-label-sm text-on-surface-variant">Kamera Aktif</span></div></div><div class="aspect-video md:aspect-[21/9] bg-on-surface flex items-center justify-center relative overflow-hidden"><div class="absolute inset-0 opacity-20 bg-[radial-gradient(#335f99_1px,transparent_1px)] [background-size:20px_20px]"></div><div class="absolute top-0 left-0 w-full h-1 bg-primary/50 shadow-[0_0_15px_rgba(0,52,102,0.8)] animate-[bounce_3s_infinite]"></div><div class="z-10 flex flex-col items-center gap-4"><div class="w-48 h-48 border-2 border-dashed border-primary/50 rounded-2xl flex items-center justify-center"><span class="material-symbols-outlined text-surface text-6xl opacity-30">center_focus_weak</span></div><p class="text-surface/70 text-body-sm">Posisikan QR Code atau Wajah di dalam bingkai. <br/><span class="text-tertiary-fixed font-label-sm">Terima kasih, Jazakumullahu khairan</span></p></div></div></div><div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Total Siswa</p>
+<p class="text-headline-lg font-headline-lg text-primary">32</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Hadir</p>
+<p class="text-headline-lg font-headline-lg text-tertiary-container">28</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Izin/Sakit</p>
+<p class="text-headline-lg font-headline-lg text-secondary">2</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-center">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Belum Absen</p>
+<p class="text-headline-lg font-headline-lg text-error">2</p>
+</div>
+</div>
+<!-- Filters & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+<div class="flex gap-2 w-full md:w-auto">
+<select class="bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:outline-none">
+<option>Semua Kelas</option>
+<option>Kelas 10-A</option>
+<option>Kelas 10-B</option>
+</select>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg text-body-sm font-body-sm hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+</div>
+<div class="flex gap-2 w-full md:w-auto"><div class="flex items-center gap-2 mr-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant whitespace-nowrap">Pilih Data:</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest border border-outline-variant rounded-lg px-2 py-1.5">
+<input class="bg-transparent border-none text-body-sm font-body-sm focus:ring-0 p-0 w-28" type="date" value="2023-08-24"/>
+<span class="text-outline">-</span>
+<input class="bg-transparent border-none text-body-sm font-body-sm focus:ring-0 p-0 w-28" type="date" value="2023-08-24"/>
+</div>
+</div><button class="flex-1 md:flex-none px-4 py-2 bg-surface-container-lowest text-on-surface-variant border border-outline-variant rounded-lg text-label-md font-label-md hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2"><svg class="w-5 h-5" fill="#0F9D58" viewbox="0 0 24 24"><path d="M14.5 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V7.5L14.5 2zM14 8V3.5L18.5 8H14z"></path></svg>Export ke Sheets</button>
+<button class="flex-1 md:flex-none px-4 py-2 bg-surface-container-lowest text-primary border border-primary rounded-lg text-label-md font-label-md hover:bg-primary/5 transition-colors">
+                            Tandai Semua Hadir
+                        </button>
+</div>
+</div>
+<!-- Students Table List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Siswa</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider hidden sm:table-cell">NIS</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+<th class="px-6 py-4 text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider text-right">Aksi Cepat</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img alt="Student" class="w-full h-full object-cover" data-alt="A portrait of a male high school student wearing a standard crisp white uniform shirt. He has short neat dark hair, looking directly at the camera with a neutral expression. Clean, bright lighting, plain light grey background, professional school photo style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0Bs6Zayr-Lu079H1sk0A64ksA7WAGxWztxWrvvTSb86uHOJ97U4XWwj3Tp57IGluGgjRIxB9sCpjPI20efoxS4G9rUegfjho4P4HLMlJCnn2twES7utrmPcFkFbtg_h9p43_4Q3_sprwLy9wUsYw0bwDLKgG2El75yYo7fh4ECWAOUUnHWakA-h8UolDAzI0Hi46mcD5Wt1TwTkv-tUhmMgiwtJocmTNTT0M9ppKFIWg4axB4wKqSpw"/>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Ahmad Budi Santoso</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant md:hidden">100293</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-body-md text-on-surface-variant hidden sm:table-cell">100293</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-[#e6f4ea] text-[#137333]">
+                                            Hadir
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex rounded-lg border border-outline-variant bg-surface-container-lowest p-1 shadow-sm">
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-[#137333] bg-[#e6f4ea] font-bold">H</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">I</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">A</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img alt="Student" class="w-full h-full object-cover" data-alt="A portrait of a female high school student wearing a white uniform shirt and a neat dark tie. She has shoulder-length dark hair, smiling slightly. Bright even lighting, pale background, professional ID photo quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM8D6uPXERC19Z3EwFWXNxSUQg59KogvU8Tb1_0zl9NMoKV_ld8vBEMGmXD0M17ZWJuh46mjuBm6fLIjMxf1GJJYNyJFvk8WG4CA4I_F52sqbysbWlsR2p58cb9YApl_-c4mYnmKmHL26cqQDS3ez6mkHWbZ7uTLkgCAxnHnDkx2A_uoCTJ37r3ThST25BBRIQYTpwM1_dH2328N5mX2os_3o1G-HtgAfwT2whOPq0ZrxFMmoP_0UP5A"/>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Bunga Citra Lestari</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant md:hidden">100294</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-body-md text-on-surface-variant hidden sm:table-cell">100294</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-high text-on-surface-variant">
+                                            Belum Absen
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex rounded-lg border border-outline-variant bg-surface-container-lowest p-1 shadow-sm">
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-[#e6f4ea] hover:text-[#137333] transition-colors">H</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-[#fef7e0] hover:text-[#b06000] transition-colors">I</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-[#fce8e6] hover:text-[#c5221f] transition-colors">A</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-secondary-container flex items-center justify-center">
+<span class="text-label-md font-label-md text-on-surface">CD</span>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface">Candra Dimuka</p>
+<p class="text-body-sm font-body-sm text-on-surface-variant md:hidden">100295</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-body-md font-body-md text-on-surface-variant hidden sm:table-cell">100295</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-[#fce8e6] text-[#c5221f]">
+                                            Alpa
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="inline-flex rounded-lg border border-outline-variant bg-surface-container-lowest p-1 shadow-sm">
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">H</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container transition-colors">I</button>
+<button class="px-3 py-1.5 rounded-md text-label-sm font-label-sm text-[#c5221f] bg-[#fce8e6] font-bold">A</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+<div class="fixed bottom-8 right-8 z-[100] flex items-center gap-3 bg-surface-container-lowest border-2 border-tertiary-container/20 px-6 py-4 rounded-xl shadow-lg animate-bounce" id="success-toast">
+<div class="w-10 h-10 rounded-full bg-[#e6f4ea] flex items-center justify-center">
+<span class="material-symbols-outlined text-[#137333]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<p class="text-label-md font-bold text-primary">Berhasil!</p>
+<p class="text-body-sm text-on-surface-variant">Terima kasih, Jazakumullahu khairan</p>
+</div>
+<button class="ml-4 text-outline hover:text-on-surface transition-colors" onclick="this.parentElement.remove()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div></body></html>
